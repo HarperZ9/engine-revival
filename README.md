@@ -5,20 +5,31 @@
 
 # engine-revival
 
-The catalogue of lost rendering and game engines: who made each one, what
-survives today and under what licence, and which ones are being rebuilt.
+The evidence-backed catalogue and restoration harness hub for lost rendering and game engines: who built each engine, what survives in public under verified licences, and how authorized sources are rebuilt rung by rung.
 
 **Read it as a site: [harperz9.github.io/engine-revival](https://harperz9.github.io/engine-revival/)**
 
 [![version: 0.12.0](https://img.shields.io/badge/version-0.12.0-e6e1d6?style=flat-square&labelColor=1a1712)](https://github.com/HarperZ9/engine-revival/releases/latest)
 [![CI](https://github.com/HarperZ9/engine-revival/actions/workflows/ci.yml/badge.svg)](https://github.com/HarperZ9/engine-revival/actions/workflows/ci.yml)
-[![license](https://img.shields.io/badge/license-FSL--1.1--MIT-e6e1d6?style=flat-square&labelColor=1a1712)](https://github.com/HarperZ9/engine-revival/blob/main/LICENSE)
+[![license](https://img.shields.io/badge/license-MIT-e6e1d6?style=flat-square&labelColor=1a1712)](https://github.com/HarperZ9/engine-revival/blob/main/LICENSE)
 ![python 3.11+](https://img.shields.io/badge/python-3.11%2B-e6e1d6?style=flat-square&labelColor=1a1712)
+
+## Tools Are Philosophy
+
+Decades of real-time graphics engineering sit scattered across dead FTP mirrors, abandoned SDK notes, and ambiguous license lore. Attempting to revive historic engines without explicit provenance risks either losing open computing heritage forever or contaminating clean-room work with restricted code. `engine-revival` serves reproducible archival stewardship and rights-clean engineering honesty: active upstream maintainers are linked rather than forked, unresolved rights stay metadata-only dossiers enforced by an automated public-clean audit, and every restoration rung earns its status through deterministic out-of-tree CMake/CTest harnesses where checking is cheaper than lying.
+
+`engine-revival` serves as the graphics-history catalogue, rights-boundary validator, and portable C harness materializer within **[Zain Dana Harper](https://harperz9.github.io)'s** five-flagship [Sovereign Epistemics Stack](https://harperz9.github.io/):
+
+- **[BuildLang v2.1.0](https://github.com/HarperZ9/buildlang):** Self-hosted Stage-2 zero-C compiler (`GAPS=0`), `0`-ULP math (`N105`), `Debuild` clean-room binary lifter (`192,797` funcs/s), and `N106` 5-backend Unified Shader IR.
+- **[The Playground / Superframe v2.1.0](https://github.com/HarperZ9/superframe):** Unified modern creative and rendering engine (`40/40` `native/bld/` `0`-ULP C++23 parity, `N102` Hybrid Voxel+Polygon `2.03M` rays/s `0` leaks, `N99` `70.17%` octahedral impostor overdraw reduction, `600/600` 5-backend GPU shaders).
+- **[RAW DX12 v7.1.0](https://github.com/HarperZ9/raw):** DirectX 12 physically based renderer (`583/583` runtime checks, `96/96` moving-camera DX12 pass).
+- **[The Flywheel v2.2.0](https://github.com/HarperZ9/flywheel):** Verification and provenance harnesses (`31` consolidated packages, `115/115` Three-Plate Oracle recall, `Data Forge` `283.7k` rows/s Merkle-sealed).
+- **[The Commons / CMMNS v3.12.0](https://github.com/HarperZ9/cmmns):** Public empirical proof corpus (`465,147` multimodal records) and RFC 6962 `cib-verify`.
 
 ## Rebuilt engines
 
 Each rebuilt engine lives in its own repository. This one is the hub that
-catalogues all of them.
+catalogues all of them and ships the materializer CLI that generates their out-of-tree build harnesses.
 
 | Engine | What you get | Repository |
 |---|---|---|
@@ -39,11 +50,12 @@ to go. [Browse the catalogue](https://harperz9.github.io/engine-revival/#catalog
 Coming next: the revival candidates, highest priority first, are listed on the
 [site](https://harperz9.github.io/engine-revival/#next).
 
-## Use it
+## Use it (User Quickstart)
 
-```
-pip install "engine-revival @ git+https://github.com/HarperZ9/engine-revival@v0.12.0"
-git clone https://github.com/HarperZ9/engine-revival && cd engine-revival
+```powershell
+git clone --branch v0.12.0 https://github.com/HarperZ9/engine-revival
+cd engine-revival
+python -m pip install -e .
 engine-revival validate        # every record carries the fields its schema names
 engine-revival audit-public    # nothing restricted is marked publishable
 engine-revival site --out _site
@@ -68,27 +80,27 @@ source is [docs/explainer/index.html](docs/explainer/index.html).
 
 ## Walkthrough
 
-Install it, run it once, then use the main feature. Each command below is real, and so is its output.
+Install it, run it once, then inspect how schema and rights enforcement work. Each command below is real, and so is its output.
 
-1. **Install.** Install from a checkout. Python 3.11 or newer.
+1. **Install.** Install from a checkout with Python 3.11 or newer.
 
    ```text
-   $ git clone https://github.com/HarperZ9/engine-revival && cd engine-revival
+   $ git clone https://github.com/HarperZ9/engine-revival
+   $ cd engine-revival
    $ python -m pip install -e ".[test]"
    ```
 
-2. **First run: validate the archive.** Check every record and reference. A clean archive prints nothing.
+2. **First run: validate the archive.** Check every record and cross-reference (`806` resolved links across `409` JSON records). A clean archive prints nothing.
 
    ```text
    $ engine-revival validate
    (no output)
    ```
 
-3. **The public-clean guard.** Run the audit before publishing.
+3. **The public-clean guard.** Run the rights boundary audit before publishing.
 
    ```text
    $ engine-revival audit-public
-   redistribution do-not-redistribute, access metadata-only
    (no output)
    ```
 
@@ -106,42 +118,37 @@ Install it, run it once, then use the main feature. Each command below is real, 
 
 ![Eight rungs taking a restored engine from dossier to a recovered title: dossier, source secured, build ladder, render parity, asset pipeline, game shell, remaster pass, lost-game recovery. The first rung records the lead and states its rights posture, claiming nothing buildable. The second pins authorized, license-verified source by commit or archive id. The third stands up a reproducible out-of-tree harness in which every rung self-verifies. The fourth matches reference frames to documented original output within a stated tolerance, and the fifth loads and renders original data formats from rights-clean assets. The sixth runs a title flow start to finish, the seventh reports measured gains such as resolution independence and float color, and the eighth makes a platform-lost title playable with provenance for every asset. Thirty-four of the thirty-five tracked targets sit at the first rung, twenty-one of them carrying a baseline readiness record and thirteen carrying none. The remaining engine carries imported evidence from a pinned external release, with a sanitized twenty-one target transcript and a readiness score of eighty-eight. Three outcomes: evidence imported for one engine, every other target still at the first rung, and neither a remaster pass nor a recovered title claimed anywhere.](docs/art/rung-lane.svg)
 
-Each rung names the claim it earns and nothing above it. Twenty-eight of the
-thirty-five tracked targets sit at the first rung. Full rung definitions are in
-the [remaster lane](docs/REMASTER-LANE.md).
+Each rung names the exact engineering claim verified in public records and nothing above it. Full rung criteria live in the [remaster lane](docs/REMASTER-LANE.md).
 
 ## What the archive holds
 
 ![A table of twelve rows: what is in the archive, how many of it there are, and where each number is read from. Twelve record kinds are named in RECORD_DIRS, and four hundred and nine JSON records sit across their directories, with sources leading at ninety-four and artifacts and accessions at sixty-six each. Thirty-five engine targets span twenty categories. Ninety-four sources are cited, seventy-seven of them rated high confidence, sixteen moderate and one low. Eight hundred and six references point from one record to another, and the validator resolves every one of them. Five artifacts are marked do-not-redistribute, and none of them carries a publishable access level. Twelve schemas name one hundred and fifteen required fields between them. The report command writes two hundred and forty-one files and leaves the committed pages byte-identical. The portable materializer generates fifty-one files and twenty-one CTest targets, and CI builds and runs every one of them on Windows. Thirty-four of the thirty-five targets carry no rung claim above the first. One hundred and sixty-nine Python tests cover the loaders, the validator, the reports, the audit, the materializer, and every number drawn here.](docs/art/corpus-table.svg)
 
-Every count is read from the corpus or from the module that defines it. Rerun
-the commands below and the numbers regenerate.
+Every count is read directly from the corpus or from the module that defines it. Rerun the verification commands below and the generated documentation verifies byte-identical output.
 
-## First Workflow
+## Developer Verification Walkthrough
 
 ```powershell
-python -m pip install -e ".[test]"
+python -m pip install -e ".[media,test]"
 engine-revival seed
 engine-revival validate
 engine-revival audit-public
 engine-revival index
 engine-revival report
-python -m pytest
+python tools/check_repo_art.py
+python scripts/check_art_receipts.py
+python -m pytest -q
 ```
 
-If the generated public docs look stale, run `engine-revival seed` before
-`engine-revival report`. The seed command writes only the repository's synthetic
-public fixtures. It does not fetch proprietary engines, source snapshots,
-restricted media, or third-party assets.
+If generated public docs need refreshing after a schema or corpus update, run `engine-revival seed` before `engine-revival report`. The `seed` command writes only synthetic public fixtures and never fetches proprietary engines, restricted media, or third-party assets. `engine-revival audit-public` acts as a release-blocking rights gate across all `409` records.
 
-`engine-revival audit-public` is the public-clean guard. Treat a failure there
-as a release hold until the named record is corrected or removed from the public
-surface. For image/media-specific checks, install the optional media extra only
-when you need it:
+## Ecosystem Integration & BuildLang v2.1.0 Migration Bridge
 
-```powershell
-python -m pip install -e ".[media,test]"
-```
+`engine-revival` connects archival graphics triage and clean-room C harness generation (`brender_compat/` + [brender-archival](https://github.com/HarperZ9/brender-archival)) directly into the modern native rendering and compiler infrastructure of **[The Playground / Superframe v2.1.0](https://github.com/HarperZ9/superframe)**, **[RAW DX12 v7.1.0](https://github.com/HarperZ9/raw)**, and **[BuildLang v2.1.0](https://github.com/HarperZ9/buildlang)**:
+
+- **`Superframe v2.1.0` (`HarperZ9/superframe`):** Provides the modern multi-backend home where classic clean-room rendering algorithms meet contemporary GPU pipelines: `40/40` `native/bld/` shaders with `0`-ULP C++23 parity, `N102` Hybrid Voxel+Polygon watertight ray core (`2.03M` rays/s, `0` leaks), `N99` octahedral impostors (`70.17%` overdraw reduction), and `600/600` certified 5-backend `N106` GPU shaders.
+- **`RAW DX12 v7.1.0` (`HarperZ9/raw`):** Pairs historical rendering study with modern DirectX 12 physically based rendering (`583/583` runtime checks, `96/96` moving-camera DX12 pass).
+- **`BuildLang v2.1.0` (`BuildSDK`, `buildc port`, & `Debuild`):** Revival engineers porting authorized 1990s/2000s C or assembly primitives into modern deterministic harnesses can lift clean-room specifications with `Debuild` (`192,797` funcs/s) and transpile portable C ports (`src/engine_revival/brender_compat/`) across 12 target languages and 5 shader backends using `BuildSDK` and `buildc port`.
 
 ## Licence
 
@@ -176,9 +183,4 @@ notice beside them. Upstream BRender source is never vendored here. See
 - [Generated rights summary](docs/generated/rights-summary.md)
 - [Contributing](CONTRIBUTING.md)
 
----
-
-Built by **[Zain Dana Harper](https://harperz9.github.io)** in Seattle.
-An independent lab building evidence-first tools that leave a re-checkable
-artifact behind. Built by Zain Dana Harper in Seattle. The full workbench is at
-[Project Telos](https://harperz9.github.io).
+Built by **[Zain Dana Harper](https://harperz9.github.io)** in Seattle as part of the [Sovereign Epistemics Stack](https://harperz9.github.io/): [BuildLang v2.1.0](https://github.com/HarperZ9/buildlang) | [Superframe v2.1.0](https://github.com/HarperZ9/superframe) | [RAW DX12 v7.1.0](https://github.com/HarperZ9/raw) | [The Flywheel v2.2.0](https://github.com/HarperZ9/flywheel) | [CMMNS v3.12.0](https://github.com/HarperZ9/cmmns).
